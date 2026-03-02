@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om Sai Electric - Client Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">⚡ Om Sai Electric</h1>
+            <p class="tagline">Client & Bill Management</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Add Client Form -->
+        <section class="card form-section">
+            <h2>Add New Client</h2>
+            <form id="clientForm" class="client-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="billNo">Bill No *</label>
+                        <input type="text" id="billNo" required placeholder="e.g., BILL-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Contact *</label>
+                        <input type="tel" id="contact" required placeholder="e.g., 9876543210">
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Client Name *</label>
+                        <input type="text" id="clientName" required placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="shopName">Shop Name</label>
+                        <input type="text" id="shopName" value="Om Sai Electric" placeholder="Shop name">
+                    </div>
+                    <div class="form-group">
+                        <label for="dateOfBuying">Date *</label>
+                        <input type="date" id="dateOfBuying" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service</label>
+                        <input type="text" id="service" placeholder="Service type">
+                    </div>
+                    <div class="form-group">
+                        <label for="product">Product *</label>
+                        <input type="text" id="product" required placeholder="Product name/description">
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price</label>
+                        <input type="text" id="price" placeholder="e.g., 5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="warranty">Warranty</label>
+                        <input type="text" id="warranty" placeholder="e.g., 1 Year, 2 Years">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="City name">
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="3" placeholder="Full address"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Client</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Excel Actions -->
+        <section class="card excel-section">
+            <h2>Excel Data</h2>
+            <div class="excel-actions">
+                <div class="excel-group">
+                    <label for="excelImport" class="btn btn-outline">📥 Import from Excel</label>
+                    <input type="file" id="excelImport" accept=".xlsx,.xls,.csv" hidden>
+                </div>
+                <button type="button" id="excelExport" class="btn btn-primary">📤 Export to Excel</button>
+            </div>
+        </section>
+
+        <!-- Client Records Table -->
+        <section class="card table-section">
+            <div class="table-header">
+                <h2>Client Records</h2>
+                <div class="search-box">
+                    <input type="search" id="searchInput" placeholder="Search by name, contact, bill...">
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table" id="clientTable">
+                    <thead>
+                        <tr>
+                            <th>BILL No</th>
+                            <th>Contact</th>
+                            <th>Client Name</th>
+                            <th>Shop Name</th>
+                            <th>Date</th>
+                            <th>Service</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Warranty</th>
+                            <th>City</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <p class="record-count" id="recordCount">0 records</p>
+        </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Client</h2>
+                <button type="button" class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editBillNo">Bill No *</label>
+                        <input type="text" id="editBillNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editContact">Contact *</label>
+                        <input type="tel" id="editContact" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editClientName">Client Name *</label>
+                        <input type="text" id="editClientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editShopName">Shop Name</label>
+                        <input type="text" id="editShopName">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDateOfBuying">Date *</label>
+                        <input type="date" id="editDateOfBuying" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editService">Service</label>
+                        <input type="text" id="editService" placeholder="Service type">
+                    </div>
+                    <div class="form-group">
+                        <label for="editProduct">Product *</label>
+                        <input type="text" id="editProduct" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPrice">Price</label>
+                        <input type="text" id="editPrice" placeholder="e.g., 5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="editWarranty">Warranty</label>
+                        <input type="text" id="editWarranty">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCity">City</label>
+                        <input type="text" id="editCity">
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label for="editAddress">Address</label>
+                        <textarea id="editAddress" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© Om Sai Electric </p>
+    </footer>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
